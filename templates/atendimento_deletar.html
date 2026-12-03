@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Excluir Atendimento{% endblock %}
+
+{% block content %}
+
+<h2>Excluir Atendimento</h2>
+<br>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir este atendimento?
+</div>
+
+<p>
+    <strong>Paciente:</strong>
+    {{ atendimento.agenda.paciente.nome }}
+</p>
+
+<p>
+    <strong>Médico:</strong>
+    {{ atendimento.agenda.medico.nome }}
+</p>
+
+<p>
+    <strong>Procedimento:</strong>
+    {{ atendimento.agenda.procedimento.nome }}
+</p>
+
+<p>
+    <strong>Duração:</strong>
+    {{ atendimento.duracao_minutos }} minutos
+</p>
+
+<p>
+    <strong>Sala:</strong>
+    {{ atendimento.sala }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Exclusão
+    </button>
+
+    <a href="{% url 'atendimento_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

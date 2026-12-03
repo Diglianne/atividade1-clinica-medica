@@ -1,35 +1,80 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Lista de Atendimentos{% endblock %}
 
 {% block content %}
-<h2>Lista de Atendimentos</h2>
-<br>
 
-<table border="1" cellpadding="5">
-    <thead>
-        <tr>
-            <th>Código</th>
-            <th>Nome do Paciente</th>
-            <th>Duração (Minutos)</th>
-            <th>Sala</th>
-            <th>Agenda</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for atendimento in atendimentos %}
-        <tr>
-            <td>{{ atendimento.codigo }}</td>
-            <td>{{ atendimento.nome_paciente }}</td>
-            <td>{{ atendimento.duracao_minutos }}</td>
-            <td>{{ atendimento.sala }}</td>
-            <td>{{ atendimento.agenda.codigo }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="5">Nenhum atendimento cadastrado.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        <i class="fa-solid fa-file-medical me-2"></i>Lista de Atendimentos
+    </h2>
+
+    <a href="{% url 'atendimento_criar' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus me-1"></i> Novo Atendimento
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Código</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Procedimento</th>
+                        <th>Tipo de Atendimento</th>
+                        <th>Convênio</th>
+                        <th>Duração (Minutos)</th>
+                        <th>Sala</th>
+                        <th>Agenda</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for atendimento in atendimentos %}
+                    <tr>
+                        <td>{{ atendimento.id }}</td>
+                        <td><strong>{{ atendimento.agenda.paciente.nome }}</strong></td>
+                        <td>{{ atendimento.agenda.medico.nome }}</td>
+                        <td>{{ atendimento.agenda.procedimento.nome }}</td>
+                        <td>{{ atendimento.agenda.tipo_atendimento }}</td>
+                        <td>{{ atendimento.agenda.convenio|default:"-" }}</td>
+                        <td>{{ atendimento.duracao_minutos }}</td>
+                        <td>{{ atendimento.sala }}</td>
+                        <td>{{ atendimento.agenda.id }}</td>
+
+                        <td class="text-center">
+                            <a href="{% url 'atendimento_atualizar' atendimento.id %}"
+                               class="btn btn-sm btn-outline-warning me-1"
+                               title="Editar">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+
+                            <a href="{% url 'atendimento_deletar' atendimento.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               title="Excluir">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center text-muted py-4">
+                            Nenhum atendimento cadastrado.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
 {% endblock %}

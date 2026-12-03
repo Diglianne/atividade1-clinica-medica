@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Editar Atendimento{% endblock %}
+
+{% block content %}
+
+<h2>Editar Atendimento</h2>
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Agenda:</label>
+        <select name="agenda" class="form-select" required>
+
+            {% for agenda in agendas %}
+            <option value="{{ agenda.id }}"
+                {% if agenda.id == atendimento.agenda_id %}
+                    selected
+                {% endif %}>
+                {{ agenda.paciente.nome }} -
+                {{ agenda.medico.nome }} -
+                {{ agenda.procedimento.nome }} -
+                {{ agenda.data|date:"d/m/Y" }} -
+                {{ agenda.horario|time:"H:i" }}
+            </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Duração do Atendimento (Minutos):</label>
+        <input type="number" name="duracao_minutos"
+               value="{{ atendimento.duracao_minutos }}"
+               class="form-control" min="1" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Sala:</label>
+        <input type="text" name="sala"
+               value="{{ atendimento.sala }}"
+               class="form-control" maxlength="50" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Salvar Alterações
+    </button>
+
+    <a href="{% url 'atendimento_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

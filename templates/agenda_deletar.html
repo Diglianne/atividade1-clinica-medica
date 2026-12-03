@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Excluir Agenda{% endblock %}
+
+{% block content %}
+
+<h2>Excluir Agenda</h2>
+<br>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir esta agenda?
+</div>
+
+<p><strong>Paciente:</strong> {{ agenda.paciente.nome }}</p>
+
+<p><strong>Médico:</strong> {{ agenda.medico.nome }}</p>
+
+<p><strong>Procedimento:</strong> {{ agenda.procedimento.nome }}</p>
+
+<p><strong>Data:</strong> {{ agenda.data|date:"d/m/Y" }}</p>
+
+<p><strong>Horário:</strong> {{ agenda.horario|time:"H:i" }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Exclusão
+    </button>
+
+    <a href="{% url 'agenda_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}

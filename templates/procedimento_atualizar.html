@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Editar Procedimento{% endblock %}
+
+{% block content %}
+
+<h2>Editar Procedimento</h2>
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Nome do Procedimento:</label>
+        <input type="text" name="nome"
+               value="{{ procedimento.nome }}"
+               class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Custo Operacional:</label>
+        <input type="number" name="custo_operacional"
+               value="{{ procedimento.custo_operacional }}"
+               class="form-control" min="0" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Salvar Alterações
+    </button>
+
+    <a href="{% url 'procedimento_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

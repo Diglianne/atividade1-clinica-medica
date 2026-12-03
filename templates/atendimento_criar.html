@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Novo Atendimento{% endblock %}
+
+{% block content %}
+
+<h2>Novo Atendimento</h2>
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Agenda:</label>
+        <select name="agenda" class="form-select" required>
+            <option value="">Selecione uma agenda</option>
+
+            {% for agenda in agendas %}
+            <option value="{{ agenda.id }}">
+                {{ agenda.paciente.nome }} -
+                {{ agenda.medico.nome }} -
+                {{ agenda.procedimento.nome }} -
+                {{ agenda.data|date:"d/m/Y" }} -
+                {{ agenda.horario|time:"H:i" }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Duração do Atendimento (Minutos):</label>
+        <input type="number" name="duracao_minutos"
+               class="form-control" min="1" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Sala:</label>
+        <input type="text" name="sala"
+               class="form-control" maxlength="50" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Salvar Atendimento
+    </button>
+
+    <a href="{% url 'atendimento_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

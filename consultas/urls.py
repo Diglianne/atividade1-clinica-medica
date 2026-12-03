@@ -30,5 +30,12 @@ urlpatterns = [
     path('procedimentos/novo/', views.criarProcedimento, name='procedimento_criar'),
     path('procedimentos/<int:pk>/editar/', views.atualizarProcedimento, name='procedimento_atualizar'),
     path('procedimentos/<int:pk>/deletar/', views.deletarProcedimento, name='procedimento_deletar'),
+
+    # Atendimentos
+    path('atendimentos/', views.listarAtendimentos, name='atendimento_listar'),
+    path('atendimentos/novo/', views.criarAtendimento, name='atendimento_criar'),
+    path('atendimentos/<int:pk>/editar/', views.atualizarAtendimento, name='atendimento_atualizar'),
+    path('atendimentos/<int:pk>/deletar/', views.deletarAtendimento, name='atendimento_deletar'),
+
 ]
 

@@ -1,0 +1,155 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Editar Agenda{% endblock %}
+
+{% block content %}
+
+<h2>Editar Agenda</h2>
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Paciente:</label>
+        <select name="paciente" class="form-select" required>
+            {% for paciente in pacientes %}
+            <option value="{{ paciente.id }}"
+                {% if paciente.id == agenda.paciente_id %}selected{% endif %}>
+                {{ paciente.nome }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Médico:</label>
+        <select name="medico" class="form-select" required>
+            {% for medico in medicos %}
+            <option value="{{ medico.id }}"
+                {% if medico.id == agenda.medico_id %}selected{% endif %}>
+                {{ medico.nome }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Procedimento:</label>
+        <select name="procedimento" class="form-select" required>
+            {% for procedimento in procedimentos %}
+            <option value="{{ procedimento.id }}"
+                {% if procedimento.id == agenda.procedimento_id %}selected{% endif %}>
+                {{ procedimento.nome }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Tipo de Atendimento:</label>
+        <select name="tipo_atendimento" id="tipo_atendimento" class="form-select" required>
+
+            <option value="Particular"
+                {% if agenda.tipo_atendimento == 'Particular' %}selected{% endif %}>
+                Particular
+            </option>
+
+            <option value="Convênio"
+                {% if agenda.tipo_atendimento == 'Convênio' %}selected{% endif %}>
+                Convênio
+            </option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Convênio:</label>
+        <select name="convenio" id="convenio" class="form-select">
+
+            <option value="">Selecione o convênio</option>
+
+            <option value="Unimed"
+                {% if agenda.convenio == 'Unimed' %}selected{% endif %}>
+                Unimed
+            </option>
+
+            <option value="Amil"
+                {% if agenda.convenio == 'Amil' %}selected{% endif %}>
+                Amil
+            </option>
+
+            <option value="Bradesco Saúde"
+                {% if agenda.convenio == 'Bradesco Saúde' %}selected{% endif %}>
+                Bradesco Saúde
+            </option>
+
+            <option value="SulAmérica Saúde"
+                {% if agenda.convenio == 'SulAmérica Saúde' %}selected{% endif %}>
+                SulAmérica Saúde
+            </option>
+
+            <option value="Hapvida"
+                {% if agenda.convenio == 'Hapvida' %}selected{% endif %}>
+                Hapvida
+            </option>
+
+            <option value="São Francisco Saúde"
+                {% if agenda.convenio == 'São Francisco Saúde' %}selected{% endif %}>
+                São Francisco Saúde
+            </option>
+
+            <option value="Outro"
+                {% if agenda.convenio == 'Outro' %}selected{% endif %}>
+                Outro
+            </option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Data:</label>
+        <input type="date" name="data"
+               value="{{ agenda.data|date:'Y-m-d' }}"
+               class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Horário:</label>
+        <input type="time" name="horario"
+               value="{{ agenda.horario|time:'H:i' }}"
+               class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Salvar Alterações
+    </button>
+
+    <a href="{% url 'agenda_listar' %}" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+<script>
+    function verificarConvenio() {
+        var tipo = document.getElementById("tipo_atendimento");
+        var convenio = document.getElementById("convenio");
+
+        if (tipo.value == "Particular") {
+            convenio.value = "";
+            convenio.disabled = true;
+            convenio.required = false;
+        } else {
+            convenio.disabled = false;
+            convenio.required = true;
+        }
+    }
+
+    document.getElementById("tipo_atendimento").onchange = verificarConvenio;
+
+    verificarConvenio();
+</script>
+
+{% endblock %}

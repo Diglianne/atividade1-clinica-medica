@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Excluir Procedimento{% endblock %}
+
+{% block content %}
+
+<h2>Excluir Procedimento</h2>
+<br>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir o procedimento
+    <strong>{{ procedimento.nome }}</strong>?
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Exclusão
+    </button>
+
+    <a href="{% url 'procedimento_listar' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}
